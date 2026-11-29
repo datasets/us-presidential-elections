@@ -41,20 +41,20 @@
           { "name": "runner_up_electoral_votes", "type": "integer", "description": "Electoral votes of runner_up." },
           { "name": "vice_president", "type": "string", "description": "Person elected Vice President." },
           { "name": "vice_president_electoral_votes", "type": "integer", "description": "Electoral votes for Vice President received by the person elected (before 1804: votes under the two-vote system)." },
-          { "name": "vice_president_chosen_by", "type": "string", "description": "electoral_college; electoral_college_runner_up (before 1804, the second-placed person); or senate (1836).", "constraints": { "enum": ["electoral_college", "electoral_college_runner_up", "senate"] } },
+          { "name": "vice_president_chosen_by", "type": "string", "description": "electoral_college; electoral_college_runner_up (before 1804 under the original constitutional system, including Burr becoming Vice President after the House selected Jefferson from their 1800 tie); or senate (1836).", "constraints": { "enum": ["electoral_college", "electoral_college_runner_up", "senate"] } },
           { "name": "popular_vote_recorded", "type": "boolean", "description": "true if the sources give a national popular vote for this election (1824 onwards)." },
           { "name": "popular_vote_source", "type": "string", "description": "Publication the popular vote comes from." },
-          { "name": "popular_vote_total", "type": "integer", "description": "Total popular vote as printed by the source (1972 onwards). Empty for 1824-1968: the Census table prints no total and omits candidates under 10,000 votes." },
+          { "name": "popular_vote_total", "type": "integer", "description": "Total popular vote as printed by the source (1972 onwards). Empty for 1824-1968: the Census table excludes unpledged tickets and minor candidates polling under 10,000 votes, and prints no national total." },
           { "name": "president_popular_votes", "type": "integer", "description": "Popular votes of the person elected President, from data/popular-vote.csv. For 1972 and 1980 this is his party's line only (see README)." },
           { "name": "president_popular_share", "type": "number", "description": "president_popular_votes as a percentage of popular_vote_total, 2 decimals. Empty where no total is printed." },
           { "name": "popular_vote_leader", "type": "string", "description": "Candidate (or party line, or 1836's combined Whig tickets) with the most popular votes in data/popular-vote.csv, ignoring write-ins, scattering and grouped 'other' columns." },
           { "name": "popular_vote_leader_votes", "type": "integer", "description": "Popular votes of popular_vote_leader." },
           { "name": "president_won_popular_vote", "type": "boolean", "description": "true if the person elected President is the popular_vote_leader; empty where no popular vote is recorded." },
-          { "name": "president_popular_vote_margin", "type": "integer", "description": "President's popular votes minus those of the strongest other contender (margin_against). Negative when the President trailed." },
+          { "name": "president_popular_vote_margin", "type": "integer", "description": "President’s recorded popular votes minus those of the strongest other contender (margin_against). For 1972 and 1980, compares party lines rather than complete candidate totals; for 1836, the opponent is the combined Whig tickets. Negative when the President trailed." },
           { "name": "margin_against", "type": "string", "description": "The contender the margin is measured against." },
           { "name": "margin_share_points", "type": "number", "description": "president_popular_vote_margin as percentage points of popular_vote_total (1972 onwards)." },
-          { "name": "notes", "type": "string", "description": "How the result was decided where unusual, and any state whose electoral votes were not all cast or not all shown by NARA." },
-          { "name": "nara_notes", "type": "string", "description": "The Notes row of NARA's results table for the election, verbatim." }
+          { "name": "notes", "type": "string", "description": "How the result was decided where unusual, source caveats (1960), and any state whose electoral votes were not all cast or not all shown by NARA." },
+          { "name": "nara_notes", "type": "string", "description": "Notes from NARA’s election summary table, with HTML whitespace normalized." }
         ],
         "primaryKey": ["year"]
       }
@@ -70,11 +70,11 @@
         "fields": [
           { "name": "year", "type": "integer", "description": "Election year." },
           { "name": "state", "type": "string", "description": "State (or District of Columbia, from 1964) whose electors cast the votes." },
-          { "name": "state_electors", "type": "integer", "description": "NARA's 'Electoral Vote of Each State' for the state (number of electors appointed); for 1789, NARA's 'Total electoral vote' row." },
+          { "name": "state_electors", "type": "integer", "description": "Value printed in NARA’s ‘Electoral Vote of Each State’ column; for 1789, its ‘Total electoral vote’ row. This is not consistently the number allocated or appointed: Nevada 1864 is printed as 2, although NARA notes that three votes were allocated and one elector did not vote." },
           { "name": "office", "type": "string", "description": "president, vice_president, or president_or_vice_president (1789-1800, when each elector cast two undifferentiated votes).", "constraints": { "enum": ["president", "vice_president", "president_or_vice_president"] } },
           { "name": "candidate", "type": "string", "description": "Person who received the votes, as named by NARA (column heading without 'of <state>', or the name in NARA's footnote for votes NARA groups as 'Others'). Names are not harmonised across years (e.g. 'Donald Trump' in 2016, 'Donald J. Trump' in 2020 and 2024)." },
           { "name": "electoral_votes", "type": "integer", "description": "Electoral votes cast by the state's electors for the candidate for this office. Only non-zero cells are included." },
-          { "name": "note", "type": "string", "description": "NARA's footnote for the state where it has one (faithless electors, split states, contested or uncounted votes), and any correction made here." }
+          { "name": "note", "type": "string", "description": "NARA's footnote or unmarked state-table note for the state where it has one (faithless electors, split states, contested or uncounted votes), and any correction made here." }
         ],
         "primaryKey": ["year", "state", "office", "candidate"]
       }
@@ -90,7 +90,7 @@
         "fields": [
           { "name": "year", "type": "integer", "description": "Election year." },
           { "name": "label", "type": "string", "description": "Row label: candidate if given, else party. Unique within a year." },
-          { "name": "candidate", "type": "string", "description": "Candidate as printed by the source (the Clerk's 1976 table prints surnames only). Empty where the source reports a party line without a candidate." },
+          { "name": "candidate", "type": "string", "description": "Candidate name from the source; for 1976, Carter and Ford are expanded using the same publication’s electoral-vote headings. Empty where the source reports a party line without a candidate." },
           { "name": "party", "type": "string", "description": "Party label(s) as printed by the source (2024: the FEC's party codes)." },
           { "name": "kind", "type": "string", "description": "candidate; party_line (1972 and 1980: the Clerk reports votes by party line, so a candidate's votes on other lines are not included); write_in; scattering; none_of_these (Nevada's 'None of these candidates'); other or other_parties (grouped columns in the Clerk's tables).", "constraints": { "enum": ["candidate", "party_line", "write_in", "scattering", "none_of_these", "other", "other_parties"] } },
           { "name": "popular_votes", "type": "integer", "description": "National popular votes as printed by the source." },
@@ -106,10 +106,11 @@
   "views": [
     {
       "name": "president-popular-vote-margin",
-      "title": "Popular-vote margin of the person elected President, 1824-2024 (negative: he trailed)",
+      "title": "Recorded popular-vote margin of the elected President, 1824–2024",
       "resources": ["elections"],
       "specType": "vega-lite",
       "spec": {
+        "title": { "text": "Recorded popular-vote margin of the elected President, 1824–2024", "subtitle": "Votes, not shares. 1836 compares combined Whig tickets; 1960 follows Census’s published figures; 1972 and 1980 compare party lines, not complete candidate totals. No national total is printed before 1972." },
         "width": "container",
         "height": 340,
         "transform": [

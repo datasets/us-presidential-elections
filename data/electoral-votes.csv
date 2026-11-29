@@ -4255,9 +4255,9 @@ year,state,state_electors,office,candidate,electoral_votes,note
 2004,Massachusetts,12,vice_president,John Edwards,12,
 2004,Michigan,17,president,John F. Kerry,17,
 2004,Michigan,17,vice_president,John Edwards,17,
-2004,Minnesota,10,president,John F. Kerry,9,
-2004,Minnesota,10,president,John Edwards,1,
-2004,Minnesota,10,vice_president,John Edwards,10,
+2004,Minnesota,10,president,John F. Kerry,9,One Minnesota elector voted for John Edwards for both President and Vice President.
+2004,Minnesota,10,president,John Edwards,1,One Minnesota elector voted for John Edwards for both President and Vice President.
+2004,Minnesota,10,vice_president,John Edwards,10,One Minnesota elector voted for John Edwards for both President and Vice President.
 2004,Mississippi,6,president,George W. Bush,6,
 2004,Mississippi,6,vice_president,Richard B. Cheney,6,
 2004,Missouri,11,president,George W. Bush,11,

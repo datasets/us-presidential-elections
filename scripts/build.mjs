@@ -78,6 +78,10 @@ for (const year of YEARS) {
   naraSummary[year] = sum;
   const st = T[1];
   const notesText = [...T[0], ...st, ...(T[2] ?? [])].filter((r) => /^Notes/.test(r[0]?.text ?? "")).map((r) => r.slice(1).map((c) => c.text).join(" ")).join(" ");
+  // state-table Notes rows with no ^n/* marker (e.g. 2004 Minnesota): attach to the one state they name
+  const unmarked = st.filter((r) => /^Notes/.test(r[0]?.text ?? "")).map((r) => r.slice(1).map((c) => c.text).join(" ").trim()).filter((t) => t && !/^(\^\s*\d|\*)/.test(t));
+  const unmarkedFor = (state) => unmarked.filter((t) => new RegExp(`(?<!West )\\b${state}\\b`).test(t)).join(" ");
+  const unmarkedUsed = new Set();
   if (year === 1789) {
     // transposed table: one row per candidate, one column per state
     const states = st[0].slice(1, -1).map((c) => ABBR[c.text]);
@@ -101,7 +105,9 @@ for (const year of YEARS) {
     if (cells.length !== names.length + 2) { fail(`${year} ${cells[0]}: ${cells.length} cells`); continue; }
     const state = cleanState(cells[0]);
     const marker = cells[0].match(/(\^\d+|\*+)\s*$/)?.[1] ?? "";
-    const note = footnote(notesText, marker.trim());
+    let note = footnote(notesText, marker.trim());
+    if (marker && !note) fail(`${year} ${state}: marker ${marker} has no matching footnote`);
+    if (!note && unmarkedFor(state)) { note = unmarkedFor(state); unmarkedUsed.add(note); }
     const electors = num(cells[1]);
     cells.slice(2).forEach((c, i) => {
       let v = num(c);
@@ -123,6 +129,8 @@ for (const year of YEARS) {
       if (v) ev.push({ year, state, state_electors: electors, office: off, candidate: cand, electoral_votes: v, note: n });
     });
   }
+  // an unmarked state-table note that names a state must reach that state's rows
+  for (const t of unmarked) if (!unmarkedUsed.has(t) && ev.some((r) => r.year === year && new RegExp(`(?<!West )\\b${r.state}\\b`).test(t))) fail(`${year}: state-table note naming a state was not attached: ${t}`);
   // the table's own Totals row must equal the column sums as published
   if (!totalsRow) fail(`${year}: no Totals row`);
   else totalsRow.slice(2).forEach((t, i) => {
@@ -169,6 +177,9 @@ const popular = pv.map((r) => ({
   source: r.source.startsWith("census") ? SOURCE.census : r.source.startsWith("clerk") ? SOURCE.clerk : SOURCE.fec,
   source_page: r.source_page, note: r.note,
 }));
+// names and party labels must have balanced parentheses (catches a nickname's "(" being read as the party delimiter)
+const balanced = (t) => { let d = 0; for (const ch of t) { d += ch === "(" ? 1 : ch === ")" ? -1 : 0; if (d < 0) return false; } return d === 0; };
+for (const r of popular) for (const f of ["label", "candidate", "party"]) if (!balanced(r[f])) fail(`${r.year} popular-vote ${f} has unbalanced parentheses: ${r[f]}`);
 const seen = new Set(); for (const r of popular) { const k = `${r.year}|${r.label}`; if (seen.has(k)) fail(`duplicate popular-vote key ${k}`); seen.add(k); }
 for (const [y, t] of Object.entries(printed)) {
   const s = popular.filter((r) => r.year === +y).reduce((a, r) => a + r.popular_votes, 0);
@@ -181,6 +192,10 @@ const surname = (n) => n.replace(/,? Jr\.?$/, "").replace(/\(.*\)/, "").trim().s
 const CONTINGENT = {
   1800: { president: "Thomas Jefferson", vice_president: "Aaron Burr", by: "house_of_representatives", note: "Jefferson and Burr tied with 73 electoral votes each. NARA: \"The election was decided in the House of Representatives, with 10 State delegations voting for Jefferson, 4 voting for Burr and 2 making no choice.\"" },
   1824: { president: "John Quincy Adams", by: "house_of_representatives", note: "No candidate won a majority of electoral votes. NARA: \"the election was decided by the House of Representatives. In that vote, John Quincy Adams was elected President with 13 votes. Andrew Jackson received 7 votes and William H. Crawford received 4 votes.\"" },
+};
+// source caveats a standalone elections.csv user needs
+const ELECTION_NOTES = {
+  1960: "Census reports Kennedy ahead of Nixon by 118,574 votes. Its table excludes unpledged tickets and does not explain how Alabama's mixed Democratic elector slate was credited.",
 };
 const VP_SENATE = { 1836: { vice_president: "Richard M. Johnson", note: "NARA: \"Because no candidate for Vice President was elected by the people, the election was decided by the Senate. In that vote, Richard M. Johnson was elected Vice President with 33 votes. Francis Granger received 16 votes.\"" } };
 
@@ -219,6 +234,7 @@ for (const year of YEARS) {
   const notes = [];
   if (c) notes.push(c.note);
   if (VP_SENATE[year]) notes.push(VP_SENATE[year].note);
+  if (ELECTION_NOTES[year]) notes.push(ELECTION_NOTES[year]);
   if (early) notes.push("Before the 12th Amendment (1804) each elector cast two votes for President; the person with the most votes (if a majority of electors) became President and the runner-up Vice President.");
   if (!pr.length) notes.push(year < 1824 ? "No national popular vote is recorded in the sources used (the Census series records popular votes from 1824)." : "");
   const shorts = shortfalls.filter((s) => s.startsWith(`${year} `));
@@ -236,6 +252,9 @@ for (const year of YEARS) {
     nara_notes: naraNotes,
   });
 }
+
+// the 1960 note's margin must match the data it describes
+{ const e = elections.find((x) => x.year === 1960); if (e.president_popular_vote_margin !== 118574 || !e.notes.includes("118,574")) fail(`1960: margin ${e.president_popular_vote_margin} vs note`); }
 
 if (problems.length) { console.error("BUILD CHECKS FAILED:\n  " + problems.join("\n  ")); process.exit(1); }
 

@@ -310,7 +310,7 @@ for year, f, marker, page in SPEC:
             continue
         label = (pending + " " + m.group(1)).strip(); pending = ""
         for a, b in FIX.items(): label = label.replace(a, b)
-        mm = re.match(r"^(.*?)\s*\((.*)\)$", label)
+        mm = re.match(r"^(.*?)\s*\(([^()]*)\)$", label)  # party is the last parenthesised group; earlier ones are nicknames, e.g. "James (Jim) Hedges (Prohibition, Independent)"
         cand, party = (mm.group(1), mm.group(2)) if mm else (label, "")
         kind = "write_in" if cand.lower().startswith("write-in") else "none_of_these" if cand.startswith("None of These") else "candidate"
         add(year, f"fec-{year}", page, cand, party, int(m.group(2).replace(",", "")), kind)
