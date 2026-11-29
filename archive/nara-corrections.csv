@@ -1,0 +1,3 @@
+year,state,office,candidate,nara_state_row_value,corrected_value,evidence
+1800,Virginia,president_or_vice_president,Aaron Burr,0,21,"The NARA 1800 state table shows '-' for Burr in Virginia, but NARA's own Totals row and summary give Burr 73 electoral votes; the state rows add to 52 without Virginia, and Virginia's 21 electors (each casting two votes) cast 21 for Jefferson and need 21 more votes. 21 is the only value consistent with NARA's totals."
+1936,Colorado,vice_president,John N. Garner,9,6,"The NARA 1936 state table shows 9 vice-presidential votes for Garner in Colorado, which has 6 electoral votes (and 6 for Roosevelt); NARA's own Totals row and summary give Garner 523, which the state rows reach only with 6 for Colorado."

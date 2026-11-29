@@ -1,0 +1,15 @@
+year,source,source_page,printed_total,note
+1972,clerk-1972,52,77625152,
+1976,clerk-1976,56,81603346,"The candidate columns printed in the Total row sum to 81,603,347, one more than the printed total (checked against the page image)."
+1980,clerk-1980,73,86496851,
+1984,fec-1984,15,92652842,
+1988,fec-1988,15,91594809,
+1992,fec-1992,9,104426659,
+1996,fec-1996,11,96277223,"FEC: totals do not include the 123,000 write-in and blank votes that were compiled as one total in New York."
+2000,fec-2000,11,105396641,"FEC: totals do not include the 138,216 miscellaneous write-in, blank and void votes that were compiled as one total in New York."
+2004,fec-2004,5,122295345,"FEC: totals do not include the 57,230 miscellaneous write-in, blank and void votes that were compiled as one total in New York."
+2008,fec-2008,5,131313820,
+2012,fec-2012,5,129085410,
+2016,fec-2016,5,136669276,
+2020,fec-2020,5,158429631,
+2024,fec-2024,6,155238302,
