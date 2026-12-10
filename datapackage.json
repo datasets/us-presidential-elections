@@ -1,7 +1,7 @@
 {
   "name": "us-presidential-elections",
-  "title": "US Presidential Elections 1789-2024: Electoral College and Popular Vote",
-  "description": "Every US presidential election from 1789 to 2024: electoral votes by state and candidate, for President and for Vice President, from the National Archives (Office of the Federal Register) Electoral College results pages; the national popular vote by candidate as printed by official federal publications (Census Bureau, Historical Statistics of the United States, 1824-1968; Clerk of the House, 1972-1980; Federal Election Commission, 1984-2024); and one row per election with the winner, how he was chosen (Electoral College, or the House of Representatives in 1800 and 1824) and whether he also led the recorded popular vote.",
+  "title": "US Presidential Election Results, 1789–2024",
+  "description": "Electoral votes by state and candidate, national popular votes from 1824, and elected presidents for US elections through 2024. Compiled from National Archives and official federal publications. Early popular-vote coverage and election rules differ.",
   "status": "structured",
   "version": "2026.11.0",
   "keywords": ["elections", "president", "electoral college", "popular vote", "united states"],

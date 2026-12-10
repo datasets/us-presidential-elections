@@ -1,3 +1,7 @@
+Electoral votes by state and candidate, national popular votes from 1824, and elected presidents for US elections through 2024. Compiled from National Archives and official federal publications. Early popular-vote coverage and election rules differ.
+
+## Coverage and sources
+
 Every US presidential election from 1789 to 2024 in three tidy CSVs: the electoral votes each state's electors cast for each candidate for President and Vice President, the national popular vote by candidate from 1824 as printed by official federal publications, and one row per election saying who was elected, how (by the Electoral College, or by the House of Representatives in 1800 and 1824) and whether he also led the recorded popular vote.
 
 ## What stands out
