@@ -137,14 +137,8 @@
             "axis": {
               "title": null,
               "labelAngle": 0,
-              "values": [
-                1824,
-                1860,
-                1900,
-                1940,
-                1980,
-                2024
-              ]
+              "labelExpr": "toNumber(datum.label) % 40 == 0 ? datum.label : ''",
+              "ticks": false
             }
           },
           "y": {
