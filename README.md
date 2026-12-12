@@ -1,4 +1,4 @@
-Electoral votes by state and candidate, national popular votes from 1824, and elected presidents for US elections through 2024. Compiled from National Archives and official federal publications. Early popular-vote coverage and election rules differ.
+Five US presidents have won the office with fewer popular votes than a rival, two of them since 2000. Electoral votes by state and candidate for every presidential election since 1789, national popular votes from 1824, and who won, from the National Archives and official federal records.
 
 ## Coverage and sources
 

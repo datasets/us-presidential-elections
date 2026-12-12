@@ -1,7 +1,7 @@
 {
   "name": "us-presidential-elections",
-  "title": "US Presidential Election Results, 1789–2024",
-  "description": "Electoral votes by state and candidate, national popular votes from 1824, and elected presidents for US elections through 2024. Compiled from National Archives and official federal publications. Early popular-vote coverage and election rules differ.",
+  "title": "US Presidential Election Results Since 1789",
+  "description": "Five US presidents have won the office with fewer popular votes than a rival, two of them since 2000. Electoral votes by state and candidate for every presidential election since 1789, national popular votes from 1824, and who won, from the National Archives and official federal records.",
   "status": "structured",
   "version": "2026.11.0",
   "keywords": ["elections", "president", "electoral college", "popular vote", "united states"],
@@ -106,30 +106,98 @@
   "views": [
     {
       "name": "president-popular-vote-margin",
-      "title": "Recorded popular-vote margin of the elected President, 1824–2024",
-      "resources": ["elections"],
+      "title": "Five presidents have won with fewer popular votes than a rival, two of them since 2000",
+      "resources": [
+        "elections"
+      ],
       "specType": "vega-lite",
       "spec": {
-        "title": { "text": "Recorded popular-vote margin of the elected President, 1824–2024", "subtitle": "Votes, not shares. 1836 compares combined Whig tickets; 1960 follows Census’s published figures; 1972 and 1980 compare party lines, not complete candidate totals. No national total is printed before 1972." },
         "width": "container",
         "height": 340,
         "transform": [
-          { "filter": "datum.popular_vote_recorded == true || datum.popular_vote_recorded == 'true'" },
-          { "calculate": "datum.president_won_popular_vote == true || datum.president_won_popular_vote == 'true' ? 'Led the popular vote' : 'Trailed the popular vote'", "as": "outcome" }
+          {
+            "filter": "datum.popular_vote_recorded == true || datum.popular_vote_recorded == 'true'"
+          },
+          {
+            "calculate": "datum.president_won_popular_vote == true || datum.president_won_popular_vote == 'true' ? 'Led the popular vote' : 'Trailed the popular vote'",
+            "as": "outcome"
+          },
+          {
+            "calculate": "toNumber(datum.president_popular_vote_margin) / 1e6",
+            "as": "millions"
+          }
         ],
-        "mark": { "type": "bar" },
+        "mark": {
+          "type": "bar"
+        },
         "encoding": {
-          "x": { "field": "year", "type": "ordinal", "axis": { "title": null, "labelAngle": -90 } },
-          "y": { "field": "president_popular_vote_margin", "type": "quantitative", "axis": { "title": "Votes ahead of (or behind) the strongest rival" } },
-          "color": { "field": "outcome", "type": "nominal", "title": null, "sort": ["Led the popular vote", "Trailed the popular vote"] },
+          "x": {
+            "field": "year",
+            "type": "ordinal",
+            "axis": {
+              "title": null,
+              "labelAngle": 0,
+              "values": [
+                1824,
+                1860,
+                1900,
+                1940,
+                1980,
+                2024
+              ]
+            }
+          },
+          "y": {
+            "field": "millions",
+            "type": "quantitative",
+            "axis": {
+              "title": "Winner's popular-vote lead, millions"
+            }
+          },
+          "color": {
+            "field": "outcome",
+            "type": "nominal",
+            "scale": {
+              "domain": [
+                "Led the popular vote",
+                "Trailed the popular vote"
+              ],
+              "range": [
+                "#8b929d",
+                "#111827"
+              ]
+            },
+            "legend": {
+              "title": null,
+              "orient": "top-left"
+            }
+          },
           "tooltip": [
-            { "field": "year", "type": "ordinal" },
-            { "field": "president", "type": "nominal" },
-            { "field": "margin_against", "type": "nominal", "title": "Against" },
-            { "field": "president_popular_vote_margin", "type": "quantitative", "format": "," }
+            {
+              "field": "year",
+              "type": "ordinal",
+              "title": "Year"
+            },
+            {
+              "field": "president",
+              "type": "nominal",
+              "title": "President"
+            },
+            {
+              "field": "margin_against",
+              "type": "nominal",
+              "title": "Against"
+            },
+            {
+              "field": "president_popular_vote_margin",
+              "type": "quantitative",
+              "format": ",",
+              "title": "Vote lead"
+            }
           ]
         }
-      }
+      },
+      "description": "The winner's popular-vote lead over the strongest rival, in millions of votes, for elections from 1824 with a recorded national vote. Early totals and some party-line counts are incomplete; see the notes in the data."
     }
   ]
 }
