@@ -37,7 +37,7 @@
           { "name": "president", "type": "string", "description": "Person elected President, named as on the NARA page." },
           { "name": "president_electoral_votes", "type": "integer", "description": "Electoral votes for President received by the person elected (before 1804: votes received under the two-vote system)." },
           { "name": "president_chosen_by", "type": "string", "description": "electoral_college (a majority of electoral votes), or house_of_representatives (contingent election: 1800, 1824).", "constraints": { "enum": ["electoral_college", "house_of_representatives"] } },
-          { "name": "runner_up", "type": "string", "description": "Candidate with the most electoral votes for President after the winner (before 1804, excluding the person elected Vice President)." },
+          { "name": "runner_up", "type": "string", "description": "Candidate with the most electoral votes for President after the winner. Before 1804 this is the person who came second and so became Vice President." },
           { "name": "runner_up_electoral_votes", "type": "integer", "description": "Electoral votes of runner_up." },
           { "name": "vice_president", "type": "string", "description": "Person elected Vice President." },
           { "name": "vice_president_electoral_votes", "type": "integer", "description": "Electoral votes for Vice President received by the person elected (before 1804: votes under the two-vote system)." },

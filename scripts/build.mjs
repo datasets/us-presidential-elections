@@ -213,7 +213,8 @@ for (const year of YEARS) {
   const president = c?.president ?? P[0][0];
   const presEV = P.find((x) => x[0] === president)[1];
   if (!c && presEV < majority) fail(`${year}: ${president} has ${presEV} < majority ${majority}`);
-  const runner = P.find((x) => x[0] !== president && !(early && x[0] === (c?.vice_president ?? V[0][0])));
+  // Before 1804 the runner-up is the person who came second and so became Vice President (NARA's "Main Opponent").
+  const runner = P.find((x) => x[0] !== president);
   const vpRow = VP_SENATE[year] ? V.find((x) => x[0] === VP_SENATE[year].vice_president) : early ? (c?.vice_president ? P.find((x) => x[0] === c.vice_president) : V[0]) : V[0];
   // popular vote
   const pr = popular.filter((r) => r.year === year);
